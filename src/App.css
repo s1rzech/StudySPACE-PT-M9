@@ -24,12 +24,13 @@ body {
   border-bottom: 1px solid #e2e8f0;
 }
 
+/* Gaya dasar Mobile-First (360px+) */
 .header-inner,
 .container {
   max-width: 1120px;
   width: 100%;
   margin: 0 auto;
-  padding: 16px 24px;
+  padding: 12px 16px;
 }
 
 .container {
@@ -38,9 +39,10 @@ body {
 
 .header-inner {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 
 .brand {
@@ -48,18 +50,49 @@ body {
   font-weight: 700;
   color: #0f172a;
   text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.mobile-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .main-nav {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.main-nav.open {
   display: flex;
-  align-items: center;
-  gap: 16px;
 }
 
 .main-nav a {
   text-decoration: none;
   color: #334155;
   font-weight: 500;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 4px;
 }
 
 .main-nav a:hover {
@@ -69,36 +102,35 @@ body {
 .fav-badge {
   background: #eff6ff;
   color: #1d4ed8;
-  padding: 6px 12px;
+  padding: 8px 14px;
   border-radius: 999px;
   font-size: 0.9rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
 }
 
-.mobile-menu-btn {
-  display: none;
-  padding: 8px 12px;
-  border-radius: 8px;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  font: inherit;
-  cursor: pointer;
-}
-
+/* Panel Pencarian & Filter */
 .filter-panel {
   background: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
-  padding: 20px;
-  margin-bottom: 24px;
+  padding: 16px;
+  margin-bottom: 20px;
 }
 
 .search-row {
   display: flex;
-  gap: 8px;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .search-input {
-  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
   padding: 10px 14px;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
@@ -106,6 +138,9 @@ body {
 }
 
 .btn-primary {
+  width: 100%;
+  min-height: 44px;
+  min-width: 44px;
   padding: 10px 20px;
   border: none;
   border-radius: 8px;
@@ -128,8 +163,8 @@ body {
 
 .filter-groups {
   display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
+  flex-direction: column;
+  gap: 14px;
   margin-top: 16px;
 }
 
@@ -141,20 +176,24 @@ body {
 }
 
 .filter-label {
+  width: 100%;
   font-size: 0.9rem;
   font-weight: 600;
   color: #475569;
 }
 
+/* Target sentuh >= 44px untuk semua tombol chip */
 .chip {
-  padding: 6px 14px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 16px;
   border-radius: 999px;
   border: 1px solid #cbd5e1;
   background: #ffffff;
   color: #334155;
   cursor: pointer;
   font: inherit;
-  font-size: 0.875rem;
+  font-size: 0.9rem;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
@@ -164,20 +203,23 @@ body {
   color: #ffffff;
 }
 
+/* Tipografi fluida pada heading hasil */
 .results-header h1 {
-  font-size: 1.25rem;
+  font-size: clamp(1.15rem, 1rem + 1vw, 1.6rem);
   margin: 0 0 16px;
+  overflow-wrap: break-word;
 }
 
 .filter-summary {
   font-weight: 400;
   color: #64748b;
-  font-size: 1rem;
+  font-size: 0.95rem;
 }
 
+/* Grid Mobile-First: 1 kolom penuh di ponsel */
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 
@@ -189,10 +231,12 @@ body {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
 }
 
 .card-top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
@@ -202,7 +246,7 @@ body {
 .badge-example {
   background: #fef3c7;
   color: #92400e;
-  padding: 3px 8px;
+  padding: 4px 8px;
   border-radius: 6px;
   font-weight: 600;
 }
@@ -214,6 +258,7 @@ body {
 .place-card h2 {
   margin: 4px 0 0;
   font-size: 1.1rem;
+  overflow-wrap: break-word;
 }
 
 .place-area,
@@ -232,7 +277,8 @@ body {
 
 .save-btn {
   margin-top: auto;
-  padding: 10px 12px;
+  min-height: 44px;
+  padding: 10px 14px;
   border-radius: 8px;
   border: 1px solid #cbd5e1;
   background: #ffffff;
@@ -253,11 +299,12 @@ body {
   margin-top: 20px;
   font-size: 0.9rem;
   color: #64748b;
+  max-width: 65ch;
 }
 
 .site-footer {
   text-align: center;
-  padding: 20px;
+  padding: 20px 16px;
   color: #64748b;
   font-size: 0.875rem;
   border-top: 1px solid #e2e8f0;
@@ -282,23 +329,57 @@ body {
   outline-offset: 2px;
 }
 
-@media (max-width: 640px) {
-  .header-inner {
-    flex-wrap: wrap;
+/* Breakpoint Tablet (>= 768px) */
+@media (min-width: 768px) {
+  .header-inner,
+  .container {
+    padding: 16px 24px;
   }
 
   .mobile-menu-btn {
-    display: inline-block;
+    display: none;
   }
 
   .main-nav {
-    display: none;
-    width: 100%;
-    padding-top: 8px;
+    display: flex;
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    padding-top: 0;
+    border-top: none;
   }
 
-  .main-nav.open {
-    display: flex;
+  .filter-panel {
+    padding: 20px;
+  }
+
+  .search-row {
+    flex-direction: row;
+  }
+
+  .btn-primary {
+    width: auto;
+  }
+
+  .filter-label {
+    width: auto;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Breakpoint Desktop (>= 1024px / 1280px) */
+@media (min-width: 1024px) {
+  .filter-groups {
+    flex-direction: row;
     justify-content: space-between;
+    align-items: center;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
